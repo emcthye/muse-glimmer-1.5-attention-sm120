@@ -1,0 +1,164 @@
+[
+ {
+  "linear_layers": "Marlin",
+  "document": 0,
+  "run": "server 1, first pass",
+  "loss_per_token": 0.73747,
+  "tokens": 189280,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 0,
+  "run": "server 1, second pass",
+  "loss_per_token": 0.73747,
+  "tokens": 189280,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 0,
+  "run": "server 2, first pass",
+  "loss_per_token": 0.73747,
+  "tokens": 189280,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 0,
+  "run": "server 2, second pass",
+  "loss_per_token": 0.73747,
+  "tokens": 189280,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 0,
+  "run": "server 3, quality check",
+  "loss_per_token": 0.73747,
+  "tokens": 189280,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 1,
+  "run": "server 1, first pass",
+  "loss_per_token": 0.7683,
+  "tokens": 189401,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 1,
+  "run": "server 1, second pass",
+  "loss_per_token": 0.7683,
+  "tokens": 189401,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 1,
+  "run": "server 2, first pass",
+  "loss_per_token": 0.7683,
+  "tokens": 189401,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 1,
+  "run": "server 2, second pass",
+  "loss_per_token": 0.7683,
+  "tokens": 189401,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Marlin",
+  "document": 1,
+  "run": "server 3, quality check",
+  "loss_per_token": 0.7683,
+  "tokens": 189401,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 0,
+  "run": "server 1, first pass",
+  "loss_per_token": 0.75336,
+  "tokens": 189280,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 0,
+  "run": "server 1, second pass",
+  "loss_per_token": 0.75438,
+  "tokens": 189280,
+  "every_token_equal_to_first": false,
+  "first_different_token": 1281
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 0,
+  "run": "server 2",
+  "loss_per_token": 0.74255,
+  "tokens": 189280,
+  "every_token_equal_to_first": false,
+  "first_different_token": 1281
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 0,
+  "run": "server 3, quality check",
+  "loss_per_token": 0.74779,
+  "tokens": 189280,
+  "every_token_equal_to_first": false,
+  "first_different_token": 1281
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 1,
+  "run": "server 1, first pass",
+  "loss_per_token": 0.77434,
+  "tokens": 189401,
+  "every_token_equal_to_first": true,
+  "first_different_token": null
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 1,
+  "run": "server 1, second pass",
+  "loss_per_token": 0.78368,
+  "tokens": 189401,
+  "every_token_equal_to_first": false,
+  "first_different_token": 1409
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 1,
+  "run": "server 2",
+  "loss_per_token": 0.77604,
+  "tokens": 189401,
+  "every_token_equal_to_first": false,
+  "first_different_token": 1409
+ },
+ {
+  "linear_layers": "Humming",
+  "document": 1,
+  "run": "server 3, quality check",
+  "loss_per_token": 0.78028,
+  "tokens": 189401,
+  "every_token_equal_to_first": false,
+  "first_different_token": 1281
+ }
+]

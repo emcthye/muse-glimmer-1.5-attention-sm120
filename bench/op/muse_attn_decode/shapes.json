@@ -1,0 +1,26 @@
+{
+ "0": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L06_s60",
+   "tokens": 6,
+   "seed": 0
+  }
+ },
+ "1": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L00_s30",
+   "tokens": 6,
+   "seed": 0
+  }
+ },
+ "2": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L12_s90",
+   "tokens": 6,
+   "seed": 0
+  }
+ }
+}

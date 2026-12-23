@@ -1,0 +1,115 @@
+{
+ "chat-stock-stock": {
+  "scoring": {
+   "tokens": 4548405,
+   "nll_per_token": 1.48657,
+   "perplexity": 4.4219,
+   "nll_minus_baseline": 0.0,
+   "ci95": 0.0,
+   "perplexity_change_percent": 0.0,
+   "ci95_percent": 0.0,
+   "top_choice_differs_percent": 0.0,
+   "per_document": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "retrieval": {
+   "asked": 960,
+   "correct": 960,
+   "baseline_correct": 960,
+   "single": "480/480",
+   "two_step": "240/240",
+   "revision": "240/240",
+   "lost_vs_baseline": 0,
+   "gained_vs_baseline": 0,
+   "sign_test_p": 1.0
+  },
+  "answer_confidence": {
+   "paired_items": 960,
+   "probability_of_right_code_percent": 95.39,
+   "baseline_percent": 95.39,
+   "log_probability_minus_baseline": 0.0,
+   "ci95": 0.0,
+   "lower": 0,
+   "higher": 0,
+   "sign_test_p": 1.0
+  },
+  "media": {
+   "items": 15,
+   "description_tokens": 1887,
+   "nll_per_token": 1.68561,
+   "nll_minus_baseline": 0.0,
+   "ci95_over_items": 0.0,
+   "top_choice_differs_percent": 0.0
+  }
+ },
+ "decode-A13-stock": {
+  "retrieval": {
+   "asked": 960,
+   "correct": 960,
+   "baseline_correct": 960,
+   "single": "480/480",
+   "two_step": "240/240",
+   "revision": "240/240",
+   "lost_vs_baseline": 0,
+   "gained_vs_baseline": 0,
+   "sign_test_p": 1.0
+  },
+  "answer_confidence": {
+   "paired_items": 960,
+   "probability_of_right_code_percent": 95.242,
+   "baseline_percent": 95.39,
+   "log_probability_minus_baseline": -0.00128,
+   "ci95": 0.01184,
+   "lower": 109,
+   "higher": 112,
+   "sign_test_p": 0.893
+  }
+ },
+ "decode-A13-Q5": {
+  "retrieval": {
+   "asked": 960,
+   "correct": 960,
+   "baseline_correct": 960,
+   "single": "480/480",
+   "two_step": "240/240",
+   "revision": "240/240",
+   "lost_vs_baseline": 0,
+   "gained_vs_baseline": 0,
+   "sign_test_p": 1.0
+  },
+  "answer_confidence": {
+   "paired_items": 960,
+   "probability_of_right_code_percent": 95.512,
+   "baseline_percent": 95.39,
+   "log_probability_minus_baseline": 0.00341,
+   "ci95": 0.01207,
+   "lower": 99,
+   "higher": 125,
+   "sign_test_p": 0.0946
+  }
+ }
+}

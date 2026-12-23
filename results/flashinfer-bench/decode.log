@@ -1,0 +1,9 @@
+[INFO] args = Namespace(routine='BatchDecodeWithPagedKVCacheWrapper', no_cuda_graph=False, use_cupti=False, use_cuda_events=True, refcheck=True, allow_output_mismatch=True, random_seed=42, verbose=1, output_path='out/fi-bench/decode.csv', num_iters=20, dry_run_iters=5, autotune_cache=None, case_tag=None, generate_repro_command=False, repro_command='', enable_pdl=False, backends=['xqa', 'trtllm-native', 'fa2', 'fa2_tc', 'cudnn'], page_size=64, batch_size=51, s_qo=6, s_kv=198603, num_qo_heads=32, num_kv_heads=2, head_dim_qk=128, head_dim_vo=128, head_dim_ckv=None, head_dim_kpe=None, q_dtype='bfloat16', kv_dtype='nvfp4', v_dtype=None, out_dtype='bfloat16', causal=False, spec_dec_mask='causal', random_actual_seq_len=False, row_activity_mode=None, calls_per_sample=1, autotune=False, mla_is_var_seq=None, mla_cute_dsl_impl=None, mla_softmax_rescale_threshold_log2=0.0, swa_topk=128, compressed_topk=1920, compressed_kv_len=None, compressed_page_size=64, kv_layout='HND', window_left=-1, logits_soft_cap=0.0, sinks=False, use_token_head_sf=False, use_fp16_softmax=False, uses_spcompress=False, skip_softmax_threshold_scale_factor=None, kv_cache_kind='mha', slot_mapping=False, num_states=2, sparse_mla_top_k=0, dsv4_layer='csa')
+[INFO] Running testBatchDecodeWithPagedKVCacheWrapper
+[INFO] FlashInfer version: 0.7.8
+[INFO] FA2 backend does not support speculative decode. Skipping.
+[INFO] FA2_TC backend does not support speculative decode. Skipping.
+[INFO] cudnn decode requires one fp16/bf16 dtype for q, kv and out. Skipping.
+[VERBOSE] Average actual seq len: 198603
+[PERF] xqa            :: median time 5.291 ms; std 0.001 ms; achieved tflops 188.178 TFLOPs/sec; achieved tb_per_sec 0.981 TB/sec
+[PERF] trtllm-native(xqa):: median time 5.291 ms; std 0.001 ms; achieved tflops 188.178 TFLOPs/sec; achieved tb_per_sec 0.981 TB/sec

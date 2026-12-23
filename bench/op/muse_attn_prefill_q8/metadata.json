@@ -1,0 +1,77 @@
+{
+ "id": "muse_attn_prefill_q8",
+ "status": "trace_reference",
+ "dtype": "nvfp4",
+ "dtype_compute": "8-BIT MULTIPLY: every operand of the two matrix multiplies is rounded to 4 significant bits (FP8 E4M3 precision, ties to even) on its way in: the BF16 query, the dequantised NVFP4 keys and values (e2m1 value x its FP8 E4M3 scale, then rounded), and the softmax weights (2^(score in log2 - integer M), then rounded). fp32 sums of exact products; the output is divided by the sum of the ROUNDED weights; BF16 output. Nothing stored changes. Causal, grouped-query (16 query heads per KV head), scale 1/sqrt(128)",
+ "input_dtypes": {
+  "q": "bf16 [Q,32,128]",
+  "kv_pages": "uint8 [NP,18432], the server's page buffer in place: per page K data [64,2,64] at byte 0 (2 x e2m1 per byte, low nibble first), K scales [64,2,8] at 8192 (FP8 E4M3), V data [64,2,64] at 9216, V scales [64,2,8] at 17408",
+  "block_table": "int32 [P] (physical page of logical page p)",
+  "kv_len": "int32 [1] on the device (keys the request holds, the chunk included)"
+ },
+ "output_dtypes": {
+  "output": "bf16 [Q,32,128]"
+ },
+ "origin": {
+  "framework": "vLLM pull request 75696, before it was merged (commit 9a768a060), Muse-Glimmer-1.5-30B-NVFP4 with its parallel drafter, one RTX PRO 6000 Blackwell Server Edition, NVFP4 KV cache, max context 262,144, 51 users each holding a ~190K-token document",
+  "symbol": "flashinfer.BatchPrefillWithPagedKVCacheWrapper.plan / run (FA2 backend, BatchPrefillWithPagedKVCacheKernel)",
+  "module": "vllm.v1.attention.backends.flashinfer FlashInferImpl.forward, prefill branch, the 13 full-attention layers"
+ },
+ "phase": "prefill",
+ "selection_source": "attention calls recorded from the live server (+ --enforce-eager) by bench/e2e/plugin/mg_dump while a natural-text document of ~190K tokens is prefilled in 2,048-token chunks: full-attention layers 0, 6, 12, the first chunk at or after 2K, 64K, 128K and 188K keys, with the request's KV pages as stored. The reference here is the 8-bit arithmetic itself (reference.py): it is 2e-2..4e-2 rel L2 away from the exact operator muse_attn_prefill by design; a kernel is graded against the 8-bit reference, not against the exact one",
+ "benchmark_contract": {
+  "correctness_min_cases": 3,
+  "correctness_tolerances": {
+   "output": {
+    "atol": 0.01,
+    "rtol": 0.016,
+    "max_rel_l2": 0.0006,
+    "max_mismatch_fraction": 2e-05
+   }
+  }
+ },
+ "shapes": {
+  "0": {
+   "description": "full-attention layer 6 (a middle one), one 2,048-token prefill chunk when the request holds 188,416 keys (the chunk included): 54.3 MB of KV (fits L2; reading it once is 35 us), math floor 7277 us at the FP8 tensor-core rate (864 TFLOP/s; 14555 us at BF16); stock FlashInfer FA2 (exact arithmetic, BF16 multiply) 24888.3 us",
+   "production_performance": {
+    "performance_us": 24888.3,
+    "source": "vLLM (pull request 75696 before the merge, commit 9a768a060) on sm_120: FlashInfer 0.7.7 FA2 BatchPrefillWithPagedKVCacheWrapper planned and run as the engine does (BF16 query, NVFP4 KV data + E4M3 scales read in place), replayed on this exact recorded chunk by bench/mg_attn_prefill_bench.py --stock (bit-identical to the server's recorded output); CUDA graph, 512 MiB L2 flush before each of 20 replays, median, SM clock locked 2250 MHz"
+   }
+  },
+  "1": {
+   "description": "full-attention layer 6 (a middle one), one 2,048-token prefill chunk when the request holds 129,024 keys (the chunk included): 37.2 MB of KV (fits L2; reading it once is 24 us), math floor 4971 us at the FP8 tensor-core rate (864 TFLOP/s; 9942 us at BF16); stock FlashInfer FA2 (exact arithmetic, BF16 multiply) 17017.9 us",
+   "production_performance": {
+    "performance_us": 17017.9,
+    "source": "vLLM (pull request 75696 before the merge, commit 9a768a060) on sm_120: FlashInfer 0.7.7 FA2 BatchPrefillWithPagedKVCacheWrapper planned and run as the engine does (BF16 query, NVFP4 KV data + E4M3 scales read in place), replayed on this exact recorded chunk by bench/mg_attn_prefill_bench.py --stock (bit-identical to the server's recorded output); CUDA graph, 512 MiB L2 flush before each of 20 replays, median, SM clock locked 2250 MHz"
+   }
+  },
+  "2": {
+   "description": "full-attention layer 6 (a middle one), one 2,048-token prefill chunk when the request holds 65,536 keys (the chunk included): 18.9 MB of KV (fits L2; reading it once is 12 us), math floor 2505 us at the FP8 tensor-core rate (864 TFLOP/s; 5011 us at BF16); stock FlashInfer FA2 (exact arithmetic, BF16 multiply) 8614.9 us",
+   "production_performance": {
+    "performance_us": 8614.9,
+    "source": "vLLM (pull request 75696 before the merge, commit 9a768a060) on sm_120: FlashInfer 0.7.7 FA2 BatchPrefillWithPagedKVCacheWrapper planned and run as the engine does (BF16 query, NVFP4 KV data + E4M3 scales read in place), replayed on this exact recorded chunk by bench/mg_attn_prefill_bench.py --stock (bit-identical to the server's recorded output); CUDA graph, 512 MiB L2 flush before each of 20 replays, median, SM clock locked 2250 MHz"
+   }
+  },
+  "3": {
+   "description": "full-attention layer 0 (the first of 13), one 2,048-token prefill chunk when the request holds 188,416 keys (the chunk included): 54.3 MB of KV (fits L2; reading it once is 35 us), math floor 7277 us at the FP8 tensor-core rate (864 TFLOP/s; 14555 us at BF16); stock FlashInfer FA2 (exact arithmetic, BF16 multiply) 24889.3 us",
+   "production_performance": {
+    "performance_us": 24889.3,
+    "source": "vLLM (pull request 75696 before the merge, commit 9a768a060) on sm_120: FlashInfer 0.7.7 FA2 BatchPrefillWithPagedKVCacheWrapper planned and run as the engine does (BF16 query, NVFP4 KV data + E4M3 scales read in place), replayed on this exact recorded chunk by bench/mg_attn_prefill_bench.py --stock (bit-identical to the server's recorded output); CUDA graph, 512 MiB L2 flush before each of 20 replays, median, SM clock locked 2250 MHz"
+   }
+  },
+  "4": {
+   "description": "full-attention layer 12 (the last), one 2,048-token prefill chunk when the request holds 188,416 keys (the chunk included): 54.3 MB of KV (fits L2; reading it once is 35 us), math floor 7277 us at the FP8 tensor-core rate (864 TFLOP/s; 14555 us at BF16); stock FlashInfer FA2 (exact arithmetic, BF16 multiply) 24887.3 us",
+   "production_performance": {
+    "performance_us": 24887.3,
+    "source": "vLLM (pull request 75696 before the merge, commit 9a768a060) on sm_120: FlashInfer 0.7.7 FA2 BatchPrefillWithPagedKVCacheWrapper planned and run as the engine does (BF16 query, NVFP4 KV data + E4M3 scales read in place), replayed on this exact recorded chunk by bench/mg_attn_prefill_bench.py --stock (bit-identical to the server's recorded output); CUDA graph, 512 MiB L2 flush before each of 20 replays, median, SM clock locked 2250 MHz"
+   }
+  },
+  "5": {
+   "description": "full-attention layer 6 (a middle one), one 2,048-token prefill chunk when the request holds 2,048 keys (the chunk included): 0.6 MB of KV (fits L2; reading it once is 0 us), math floor 40 us at the FP8 tensor-core rate (864 TFLOP/s; 80 us at BF16); stock FlashInfer FA2 (exact arithmetic, BF16 multiply) 209.9 us",
+   "production_performance": {
+    "performance_us": 209.9,
+    "source": "vLLM (pull request 75696 before the merge, commit 9a768a060) on sm_120: FlashInfer 0.7.7 FA2 BatchPrefillWithPagedKVCacheWrapper planned and run as the engine does (BF16 query, NVFP4 KV data + E4M3 scales read in place), replayed on this exact recorded chunk by bench/mg_attn_prefill_bench.py --stock (bit-identical to the server's recorded output); CUDA graph, 512 MiB L2 flush before each of 20 replays, median, SM clock locked 2250 MHz"
+   }
+  }
+ }
+}

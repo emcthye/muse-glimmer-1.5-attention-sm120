@@ -1,0 +1,5 @@
+========= COMPUTE-SANITIZER
+{"impl": "A13", "round": 0, "case": "ragged_T16", "layout": "server pages", "B": 51, "T": 16, "keys": 4754734, "ok": true, "rel_l2": 0.001292, "max_abs": 0.125, "max_err_over_vecmax": 0.00781, "mismatch_fraction": 0.0, "repeat_bitwise": true}
+{"impl": "A13", "round": 0, "case": "ragged_T1", "layout": "server pages", "B": 51, "T": 1, "keys": 4754339, "ok": true, "rel_l2": 0.001364, "max_abs": 0.125, "max_err_over_vecmax": 0.00769, "mismatch_fraction": 0.0, "repeat_bitwise": true}
+ALL PASS
+========= ERROR SUMMARY: 0 errors

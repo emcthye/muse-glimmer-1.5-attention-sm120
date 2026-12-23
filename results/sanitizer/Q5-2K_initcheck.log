@@ -1,0 +1,4 @@
+========= COMPUTE-SANITIZER
+{"impl": "Q5", "round": 0, "op": "muse_attn_prefill_q8", "case": "sample_L06_d2K", "layout": "server pages", "Q": 2048, "kv_len": 2048, "ok": true, "rel_l2": 0.000124, "max_abs": 0.03125, "max_err_over_vecmax": 0.00704, "mismatch_fraction": 0.0, "repeat_bitwise": true, "us": 11119.6, "us_p10": 11119.6, "us_p90": 11119.6, "reps": 1, "timed_as": "graph", "floor_mem_us": 0.4, "floor_math_bf16_us": 79.6, "floor_math_fp8_us": 39.8, "samples_us": [11119.6]}
+ALL PASS
+========= ERROR SUMMARY: 0 errors

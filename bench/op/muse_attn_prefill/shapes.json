@@ -1,0 +1,44 @@
+{
+ "0": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L06_d188K",
+   "seed": 0
+  }
+ },
+ "1": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L06_d128K",
+   "seed": 0
+  }
+ },
+ "2": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L06_d64K",
+   "seed": 0
+  }
+ },
+ "3": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L00_d188K",
+   "seed": 0
+  }
+ },
+ "4": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L12_d188K",
+   "seed": 0
+  }
+ },
+ "5": {
+  "init_kwargs": null,
+  "input_kwargs": {
+   "sample": "L06_d2K",
+   "seed": 0
+  }
+ }
+}

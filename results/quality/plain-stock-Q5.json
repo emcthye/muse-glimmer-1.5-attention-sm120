@@ -1,0 +1,200 @@
+{
+ "tag": "plain-stock-Q5",
+ "in_tokens": 190000,
+ "docs": [
+  {
+   "doc": 0,
+   "prompt_tokens": 189454,
+   "raw_seconds": 29.4,
+   "raw_tokens": 189280,
+   "raw_nll": 0.737950325012207,
+   "raw_top_is_actual": 0.8209213863060016
+  },
+  {
+   "doc": 1,
+   "prompt_tokens": 189575,
+   "raw_seconds": 28.9,
+   "raw_tokens": 189401,
+   "raw_nll": 0.7682814598083496,
+   "raw_top_is_actual": 0.820887957296952
+  },
+  {
+   "doc": 2,
+   "prompt_tokens": 189650,
+   "raw_seconds": 29.2,
+   "raw_tokens": 189475,
+   "raw_nll": 0.8188746571540833,
+   "raw_top_is_actual": 0.8053357962791925
+  },
+  {
+   "doc": 3,
+   "prompt_tokens": 189488,
+   "raw_seconds": 29.1,
+   "raw_tokens": 189315,
+   "raw_nll": 0.6804476976394653,
+   "raw_top_is_actual": 0.837355729868209
+  },
+  {
+   "doc": 4,
+   "prompt_tokens": 189515,
+   "raw_seconds": 29.1,
+   "raw_tokens": 189340,
+   "raw_nll": 0.7354663610458374,
+   "raw_top_is_actual": 0.8204077321221084
+  },
+  {
+   "doc": 5,
+   "prompt_tokens": 189559,
+   "raw_seconds": 29.0,
+   "raw_tokens": 189385,
+   "raw_nll": 0.6913751363754272,
+   "raw_top_is_actual": 0.8337355123161814
+  },
+  {
+   "doc": 6,
+   "prompt_tokens": 189618,
+   "raw_seconds": 29.2,
+   "raw_tokens": 189445,
+   "raw_nll": 0.8673823475837708,
+   "raw_top_is_actual": 0.7963947319802581
+  },
+  {
+   "doc": 7,
+   "prompt_tokens": 189509,
+   "raw_seconds": 28.8,
+   "raw_tokens": 189334,
+   "raw_nll": 0.5359635353088379,
+   "raw_top_is_actual": 0.8701342600906334
+  },
+  {
+   "doc": 8,
+   "prompt_tokens": 189468,
+   "raw_seconds": 29.4,
+   "raw_tokens": 189295,
+   "raw_nll": 0.40502649545669556,
+   "raw_top_is_actual": 0.9113130299268338
+  },
+  {
+   "doc": 9,
+   "prompt_tokens": 189549,
+   "raw_seconds": 28.9,
+   "raw_tokens": 189375,
+   "raw_nll": 0.9506120681762695,
+   "raw_top_is_actual": 0.7854257425742575
+  },
+  {
+   "doc": 10,
+   "prompt_tokens": 189640,
+   "raw_seconds": 29.1,
+   "raw_tokens": 189466,
+   "raw_nll": 0.9420192837715149,
+   "raw_top_is_actual": 0.7800185785312405
+  },
+  {
+   "doc": 11,
+   "prompt_tokens": 189482,
+   "raw_seconds": 29.0,
+   "raw_tokens": 189308,
+   "raw_nll": 0.7654525637626648,
+   "raw_top_is_actual": 0.8179686014325861
+  },
+  {
+   "doc": 12,
+   "prompt_tokens": 189426,
+   "raw_seconds": 29.2,
+   "raw_tokens": 189252,
+   "raw_nll": 0.9856716990470886,
+   "raw_top_is_actual": 0.7722031999661827
+  },
+  {
+   "doc": 13,
+   "prompt_tokens": 189403,
+   "raw_seconds": 29.1,
+   "raw_tokens": 189228,
+   "raw_nll": 0.8220922350883484,
+   "raw_top_is_actual": 0.8022332847147357
+  },
+  {
+   "doc": 14,
+   "prompt_tokens": 189513,
+   "raw_seconds": 29.0,
+   "raw_tokens": 189340,
+   "raw_nll": 0.8025651574134827,
+   "raw_top_is_actual": 0.8195943804795606
+  },
+  {
+   "doc": 15,
+   "prompt_tokens": 189641,
+   "raw_seconds": 28.8,
+   "raw_tokens": 189468,
+   "raw_nll": 0.9024089574813843,
+   "raw_top_is_actual": 0.7966569552642134
+  },
+  {
+   "doc": 16,
+   "prompt_tokens": 189510,
+   "raw_seconds": 29.0,
+   "raw_tokens": 189337,
+   "raw_nll": 0.7328615784645081,
+   "raw_top_is_actual": 0.8244558644110765
+  },
+  {
+   "doc": 17,
+   "prompt_tokens": 189424,
+   "raw_seconds": 29.2,
+   "raw_tokens": 189251,
+   "raw_nll": 0.774469792842865,
+   "raw_top_is_actual": 0.8131846066863583
+  },
+  {
+   "doc": 18,
+   "prompt_tokens": 189487,
+   "raw_seconds": 29.2,
+   "raw_tokens": 189313,
+   "raw_nll": 0.8664889335632324,
+   "raw_top_is_actual": 0.7926344202458363
+  },
+  {
+   "doc": 19,
+   "prompt_tokens": 189524,
+   "raw_seconds": 29.1,
+   "raw_tokens": 189349,
+   "raw_nll": 0.7525696754455566,
+   "raw_top_is_actual": 0.8192121426572097
+  },
+  {
+   "doc": 20,
+   "prompt_tokens": 189578,
+   "raw_seconds": 29.2,
+   "raw_tokens": 189405,
+   "raw_nll": 0.7199906706809998,
+   "raw_top_is_actual": 0.825976082996753
+  },
+  {
+   "doc": 21,
+   "prompt_tokens": 189425,
+   "raw_seconds": 29.2,
+   "raw_tokens": 189249,
+   "raw_nll": 0.7520051002502441,
+   "raw_top_is_actual": 0.8173517429418385
+  },
+  {
+   "doc": 22,
+   "prompt_tokens": 189528,
+   "raw_seconds": 29.0,
+   "raw_tokens": 189354,
+   "raw_nll": 0.652033269405365,
+   "raw_top_is_actual": 0.8387200692882115
+  },
+  {
+   "doc": 23,
+   "prompt_tokens": 189463,
+   "raw_seconds": 29.1,
+   "raw_tokens": 189289,
+   "raw_nll": 0.7119868397712708,
+   "raw_top_is_actual": 0.8219812033451495
+  }
+ ],
+ "media": [],
+ "seconds": 1059.4
+}

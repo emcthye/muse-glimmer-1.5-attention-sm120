@@ -1,0 +1,72 @@
+{
+ "plain-stock-P6": {
+  "prefill": {
+   "calls_compared": 598,
+   "largest_rel_l2": 0.0011709191603586078,
+   "layer": 2,
+   "all_finite": true
+  }
+ },
+ "plain-stock-Q5": {
+  "prefill": {
+   "calls_compared": 598,
+   "largest_rel_l2": 0.07237299531698227,
+   "layer": 2,
+   "all_finite": true
+  }
+ },
+ "chat-stock-P6": {
+  "prefill": {
+   "calls_compared": 806,
+   "largest_rel_l2": 0.0016680043190717697,
+   "layer": 9,
+   "all_finite": true
+  }
+ },
+ "chat-stock-Q5": {
+  "prefill": {
+   "calls_compared": 806,
+   "largest_rel_l2": 0.0700729712843895,
+   "layer": 2,
+   "all_finite": true
+  }
+ },
+ "decode-A13-Q5": {
+  "prefill": {
+   "calls_compared": 793,
+   "largest_rel_l2": 0.07052554935216904,
+   "layer": 2,
+   "all_finite": true
+  },
+  "decode": {
+   "calls_compared": 897,
+   "largest_rel_l2": 0.0034877120051532984,
+   "layer": 11,
+   "all_finite": true
+  }
+ },
+ "decode-A13-stock": {
+  "decode": {
+   "calls_compared": 897,
+   "largest_rel_l2": 0.0035176193341612816,
+   "layer": 4,
+   "all_finite": true
+  }
+ },
+ "humming-stock-P6": {
+  "prefill": {
+   "calls_compared": 1391,
+   "largest_rel_l2": 0.0016644368879497051,
+   "layer": 9,
+   "all_finite": true
+  }
+ },
+ "humming-stock-Q5": {
+  "prefill": {
+   "calls_compared": 1391,
+   "largest_rel_l2": 0.07260166108608246,
+   "layer": 2,
+   "all_finite": true
+  }
+ }
+}

@@ -1,0 +1,2 @@
+[vllm.general_plugins]
+mg_dump = mg_dump:register

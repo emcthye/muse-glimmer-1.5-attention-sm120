@@ -1,0 +1,9 @@
+.venv
+.venv-fi078
+.cache
+/out
+/build
+/profiles
+__pycache__
+*.pyc
+.DS_Store

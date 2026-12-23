@@ -1,0 +1,203 @@
+{
+ "chat-stock-stock": {
+  "scoring": {
+   "tokens": 4548405,
+   "nll_per_token": 1.48657,
+   "perplexity": 4.4219,
+   "nll_minus_baseline": 0.0,
+   "ci95": 0.0,
+   "perplexity_change_percent": 0.0,
+   "ci95_percent": 0.0,
+   "top_choice_differs_percent": 0.0,
+   "per_document": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "retrieval": {
+   "asked": 960,
+   "correct": 960,
+   "baseline_correct": 960,
+   "single": "480/480",
+   "two_step": "240/240",
+   "revision": "240/240",
+   "lost_vs_baseline": 0,
+   "gained_vs_baseline": 0,
+   "sign_test_p": 1.0
+  },
+  "answer_confidence": {
+   "paired_items": 960,
+   "probability_of_right_code_percent": 95.39,
+   "baseline_percent": 95.39,
+   "log_probability_minus_baseline": 0.0,
+   "ci95": 0.0,
+   "lower": 0,
+   "higher": 0,
+   "sign_test_p": 1.0
+  },
+  "media": {
+   "items": 15,
+   "description_tokens": 1887,
+   "nll_per_token": 1.68561,
+   "nll_minus_baseline": 0.0,
+   "ci95_over_items": 0.0,
+   "top_choice_differs_percent": 0.0
+  }
+ },
+ "chat-stock-Q5": {
+  "scoring": {
+   "tokens": 4548405,
+   "nll_per_token": 1.45078,
+   "perplexity": 4.2664,
+   "nll_minus_baseline": -0.035788,
+   "ci95": 0.0033,
+   "perplexity_change_percent": -3.515,
+   "ci95_percent": 0.33,
+   "top_choice_differs_percent": 15.33,
+   "per_document": [
+    -0.033852,
+    -0.015662,
+    -0.015716,
+    -0.083889,
+    -0.029515,
+    -0.036191,
+    0.003841,
+    -0.027832,
+    -0.026744,
+    -0.029842,
+    -0.05142,
+    -0.049174,
+    -0.04532,
+    -0.01029,
+    -0.064658,
+    -0.027616,
+    -0.004063,
+    0.006514,
+    -0.033702,
+    -0.017652,
+    -0.032773,
+    -0.09631,
+    -0.05333,
+    -0.083742
+   ]
+  },
+  "retrieval": {
+   "asked": 960,
+   "correct": 959,
+   "baseline_correct": 960,
+   "single": "480/480",
+   "two_step": "240/240",
+   "revision": "239/240",
+   "lost_vs_baseline": 1,
+   "gained_vs_baseline": 0,
+   "sign_test_p": 1.0
+  },
+  "answer_confidence": {
+   "paired_items": 959,
+   "probability_of_right_code_percent": 95.604,
+   "baseline_percent": 95.385,
+   "log_probability_minus_baseline": 0.00383,
+   "ci95": 0.01256,
+   "lower": 99,
+   "higher": 120,
+   "sign_test_p": 0.1764
+  },
+  "media": {
+   "items": 15,
+   "description_tokens": 1887,
+   "nll_per_token": 1.66595,
+   "nll_minus_baseline": -0.019661,
+   "ci95_over_items": 0.029198,
+   "top_choice_differs_percent": 11.235
+  }
+ },
+ "chat-stock-P6": {
+  "scoring": {
+   "tokens": 4548405,
+   "nll_per_token": 1.49453,
+   "perplexity": 4.4572,
+   "nll_minus_baseline": 0.007964,
+   "ci95": 0.003317,
+   "perplexity_change_percent": 0.8,
+   "ci95_percent": 0.332,
+   "top_choice_differs_percent": 15.535,
+   "per_document": [
+    0.032084,
+    0.031423,
+    0.0432,
+    -0.006469,
+    0.00507,
+    0.024008,
+    0.052836,
+    0.038564,
+    0.019317,
+    0.013042,
+    0.015109,
+    -0.001699,
+    -0.015839,
+    -0.000129,
+    -0.009605,
+    0.010526,
+    0.018891,
+    -0.031129,
+    -0.038957,
+    0.055204,
+    0.009207,
+    -0.03386,
+    -0.008257,
+    -0.031443
+   ]
+  },
+  "retrieval": {
+   "asked": 960,
+   "correct": 960,
+   "baseline_correct": 960,
+   "single": "480/480",
+   "two_step": "240/240",
+   "revision": "240/240",
+   "lost_vs_baseline": 0,
+   "gained_vs_baseline": 0,
+   "sign_test_p": 1.0
+  },
+  "answer_confidence": {
+   "paired_items": 960,
+   "probability_of_right_code_percent": 95.501,
+   "baseline_percent": 95.39,
+   "log_probability_minus_baseline": 0.00333,
+   "ci95": 0.01169,
+   "lower": 103,
+   "higher": 133,
+   "sign_test_p": 0.0588
+  },
+  "media": {
+   "items": 15,
+   "description_tokens": 1887,
+   "nll_per_token": 1.67833,
+   "nll_minus_baseline": -0.007273,
+   "ci95_over_items": 0.054395,
+   "top_choice_differs_percent": 11.447
+  }
+ }
+}
