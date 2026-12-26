@@ -52,7 +52,7 @@ Median time per call in µs for layer 6, on calls recorded from a server with 51
 - **The floor** is the time the card needs just for the tensor-core work, or just to read the cache once, whichever is longer, at the rates measured in `results/microbench/`.
 - **The stock kernels had their settings checked.** FA2's default split of long requests is its fastest for decode: running without a split and four fixed split sizes were all slower. XQA is called exactly as vLLM calls it. Moving from FlashInfer 0.7.7 to 0.7.8 changes neither XQA's decode time nor FA2's prefill time.
 - **Without the clock lock the gain is the same.** At 6 tokens per user A13 is 1.76× faster than XQA and 1.65× faster than FA2. At 188K keys Q5 is 2.42× faster than FA2.
-- **Every other FlashInfer kernel for this card was ruled out:** it either can't read a 4-bit cache or can't check several draft tokens per user.
+- **Every other FlashInfer kernel for this card was ruled out:** it either can't read a 4-bit cache or can't check several draft tokens per user. FlashInfer's batch-invariant mode can do both, but it raises an error on sm_120.
 
 [`results/kernel-bench/summary.md`](results/kernel-bench/summary.md) has all three recorded layers, with the spread of each timing.
 
@@ -90,9 +90,9 @@ The limits below are this project's own choice, not a standard. "Relative error"
 | Q5 | 0.0006 | The same 8-bit arithmetic, done in 32-bit floating point |
 
 - **Q5 is graded against 8-bit arithmetic.** It rounds the queries, keys, values and attention weights to 8 bits before it multiplies them. FlashInfer's prefill kernels for sm_100 and sm_103 round the same four things (see Prior Work). On the recorded calls (layers 0, 6 and 12) that rounding alone moves the output 0.02 to 0.04 away from the exact result. In a running server, over all 13 layers, Q5's output is up to 0.07 away from the stock kernel's. Layer 2 differs most. Whether the model still answers as well is a separate question, covered under Answer Quality.
-- **The cases** include the recorded calls, shuffled pages, shuffled requests, requests of very different lengths, and invalid data behind each request's last token.
+- **The cases** include the recorded calls, shuffled pages, shuffled requests, requests of very different lengths, and the largest possible values behind each request's last token.
 - **The check can fail:** `tests/test_attention.py` also runs each kernel with its newest key left out, which has to be rejected.
-- **NVIDIA's `compute-sanitizer`** found no invalid memory accesses, data races, synchronisation errors or reads of unwritten memory in A13, P6 and Q5. The race check of A13 on the full-size input with unequal request lengths ran out of time, so a smaller input covers that case. `results/sanitizer/summary.md` lists every run.
+- **NVIDIA's `compute-sanitizer`** found no invalid memory accesses, data races, synchronisation errors or reads of unwritten memory in A13, P6 and Q5. The race check of A13 on the full-size input with unequal request lengths ran out of time, so a smaller input covers that case. P6 and Q5 were checked on the input with 2,048 keys only. `results/sanitizer/summary.md` lists every run.
 
 ## Answer Quality
 
@@ -108,7 +108,7 @@ Q5 rounds its inputs to 8 bits, so the question is whether the model still answe
 
 Lower perplexity and lower loss are better. The stock server wrote the descriptions once, and every arm scored the same text. The ± values are 95% intervals, taken from the spread between documents or between images.
 
-- **On plain text Q5 scores the same as stock.** The difference is smaller than its interval, and smaller than the difference of the exact kernel P6.
+- **On plain text Q5 shows no measurable difference from stock.** The difference is smaller than its interval, and smaller than the difference of the exact kernel P6.
 - **Q5 missed one question.** The model looked for a code that is in the document, didn't find it, and ran out of room to answer. Stock and P6 found it. One miss in 960 is too few to tell a small loss from chance.
 - **Inside a chat prompt Q5 scores better than stock,** on 22 of 24 documents. The reason isn't known, so this is not counted as a gain.
 - **The linear layers were set to vLLM's Marlin kernel for this check.** This vLLM picks another kernel, Humming, for the 4-bit linear layers. With Humming, the stock server gave the same document a different score each time. With Marlin, two documents scored five times each, over three server starts, gave the same score for every token. With Humming, Q5 scored −1.32% ± 0.42 on plain text and answered 960 of 960 questions. That lower perplexity doesn't show up with Marlin, so it isn't a gain of Q5 either.
@@ -138,7 +138,7 @@ Times are for layer 6, at 6 query tokens per user (decode) and at 188,416 keys (
 | A6 | 4,016 | Unpacking goes to the less busy half of each SM |
 | A7 | 3,867 | Cheaper unpacking |
 | A8 | 3,495 | Pages are fetched by two hardware bulk copies |
-| A9 | 3,273 | The softmax rescale is skipped when no row's maximum changed |
+| A9 | 3,273 | Less work between the two multiplies, such as skipping the softmax rescale when no row's maximum changed. Four changes, timed together |
 | A12 | 3,144 | The way pages are handed over is chosen by the number of draft tokens |
 | A13 | 3,126 | The row maximum takes one exchange round instead of two |
 
@@ -170,6 +170,7 @@ Step numbers that are missing were attempts that brought no gain, or were folded
 ## Prior Work
 
 - **FlashInfer already does what Q5 does, on other GPUs.** Release 0.7.8 has 33 builds of a prefill kernel for a paged 4-bit cache, all for the Blackwell architectures sm_100 and sm_103. The section below compares them with Q5.
+- **FlashInfer's [`cake` decode kernels](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.8/csrc/cake_fmha_super_nvfp4/decode_mtp_kernel.cuh#L17-L38) for sm_100 come closest to A13.** They use the same head counts and a 4-bit cache, and they read each page once for a group of up to 8 query tokens. They give every SM an equal share of the pages, and join cut requests in a small second kernel. They take an 8-bit query and pages of 128 tokens, and need multiply units that this card doesn't have.
 - FlashInfer's experimental `balanced_gqa_decode` already reads each key-value block once per request for all of its query tokens, and spreads requests of different lengths over the whole card. Steps A1 and A2 use the same two ideas. That kernel reads a 16-bit cache and doesn't support this GPU.
 - FlashInfer pull request [10152](https://github.com/flashinfer-ai/flashinfer/pull/10152) proposes decode over a paged 4-bit cache for an older architecture, sm_90, with a page layout of its own.
 - FlashInfer's `deco_attention` runs on this GPU with a 4-bit cache for image generation. It has no paged cache.
@@ -189,9 +190,9 @@ Both round the queries, keys, values and attention weights to the same 8-bit for
 | Scale that keeps the weights in range | [One per query token and head](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.8/csrc/cake_fmha_context_nvfp4/cake_fmha_context_nvfp4_611ee6aa818250537852_kernel.cu#L1017), set by the largest weight so far | One for every 32 keys | No |
 | Total the weights are divided by | Sum of the weights [before rounding](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.8/csrc/cake_fmha_context_nvfp4/cake_fmha_context_nvfp4_611ee6aa818250537852_kernel.cu#L1083) | Sum of the rounded weights | No |
 | Output | [Rounded to 8 bits](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.8/csrc/cake_fmha_context_nvfp4/cake_fmha_context_nvfp4_611ee6aa818250537852_kernel.cu#L2880-L2881) | 16 bits | No |
-| Unpacking the cache | Inside the attention kernel, for each piece of work | Once per call, in a small kernel of its own | No |
+| Unpacking the cache | Inside the attention kernel, for each piece of work. FlashInfer's second prefill kernel, for sm_100 only, [unpacks once per call](https://github.com/flashinfer-ai/flashinfer/blob/v0.7.8/csrc/cake_fmha_super_nvfp4/prefill.cu#L16-L17) in a kernel of its own | Once per call, in a small kernel of its own | Only for the second kernel |
 
-FlashInfer's kernels can't run on this card. They are built for other architectures, and they expect pages of 16 tokens where this cache has 64. The two were compared by reading the code, not by measuring speed or accuracy.
+FlashInfer's kernels can't run on this card. They are built for other architectures, and they expect pages of 16 or 128 tokens where this cache has 64. The two were compared by reading the code, not by measuring speed or accuracy.
 
 ## Reproduce
 
@@ -219,6 +220,7 @@ Run these from the top folder of the repo. `GPU` is the card's UUID from `nvidia
 | Correctness tests | `. env/activate.sh && pytest tests` |
 | One kernel | `bench/run.sh $GPU quick python bench/mg_attn_decode_bench.py --impl file:kernels/decode/A13.py --timed-only` |
 | Kernel bench | `GPU=$GPU scripts/kernel_chain.sh` |
+| Split sizes of FA2 for decode, after the kernel bench | `PYTHONPATH=$PWD/.venv-fi078 bench/run.sh $GPU fa2-tune python bench/mg_fa2_decode_tune.py` |
 | FlashInfer's own benchmark | `GPU=$GPU FI_SRC=<FlashInfer 0.7.8 source> scripts/fi_bench.sh` |
 | Card limits | `microbench/run.sh $GPU` |
 | Summaries and figures, from the results in this repo | `python3 scripts/summarize.py && python3 scripts/make_figures.py` |
@@ -227,11 +229,33 @@ Run these from the top folder of the repo. `GPU` is the card's UUID from `nvidia
 
 The scripts stop if another program is using the GPU.
 
+**A rerun writes to `out/`, but the summaries and figures are made from `results/`.** To get them for your own run, copy its files over first, leaving out the lines for parts you didn't run:
+
+```bash
+cp out/kernel-bench/*.jsonl results/kernel-bench/
+cp out/fi-bench/*.csv out/fi-bench/*.log out/fi-bench/*.jsonl results/flashinfer-bench/
+cp out/microbench/*.jsonl results/microbench/
+cp out/server/results/rel-*.json results/server/
+python3 scripts/summarize.py && python3 scripts/make_figures.py
+```
+
+`git diff results` then shows how your run differs, and `git checkout results figures` brings the published files back.
+
+**The quality runs are compared with their own script.** The first name is the baseline, and the output is JSON with one value per document. The ± values under Answer Quality are the spread of those values:
+
+```bash
+cd out/server
+../../.venv/bin/python ../../bench/e2e/quality_compare.py marlin-stock marlin-Q5 marlin-P6          # plain text
+../../.venv/bin/python ../../bench/e2e/quality_compare.py marlin2-stock marlin2-Q5 marlin2-P6       # chat prompt, questions, images
+../../.venv/bin/python ../../bench/e2e/quality_compare.py marlin2-stock marlin3-A13 marlin3-A13-Q5  # questions with A13
+```
+
 ## Limits
 
 - The kernels were tested on one model, one GPU and one load. They are compiled for sm_120.
 - Q5 is slower than the stock kernel when the context is short: at 2,048 keys the stock kernel wins.
 - Q5 changes the arithmetic. P6 is the choice where the output has to stay as exact as the stock kernel's.
+- A13 doesn't handle three rare inputs. It reads an invalid (NaN) scale in the cache as a normal number. If all scores of one page overflow, the whole output row becomes NaN. A request of length 0 between other requests may make the kernel wait forever. The first two were reproduced on another version of the same code. The third was shown with a model of the schedule, not on a GPU. None of the three occurs in the recorded calls.
 
 ## Layout
 
